@@ -162,7 +162,13 @@
     var n = count(), t = total() + ' DA';
     var e = $('#cmd-total'); if (e) e.textContent = t;
     var bar = $('#cmd-bar');
-    if (bar) { bar.hidden = !n; $('#cmd-bar-n').textContent = n; $('#cmd-bar-l').textContent = n + ' article' + (n > 1 ? 's' : ''); $('#cmd-bar-t').textContent = t; }
+    if (bar) {
+      bar.hidden = false;
+      bar.removeAttribute('hidden');
+      var badge = $('#cmd-bar-n'), btn = $('#cmd-bar-btn');
+      if (badge) { badge.textContent = n; badge.hidden = !n; }
+      if (btn) btn.setAttribute('aria-label', n ? 'Commander, ' + n + ' article' + (n > 1 ? 's' : '') + ' dans le panier' : 'Commander, voir la carte');
+    }
     document.querySelectorAll('#cmd-items .cmd-card').forEach(function (c) {
       var i = +c.getAttribute('data-i'), q = QTY[i] || 0, b = c.querySelector('.cmd-badge');
       b.textContent = q; c.classList.toggle('on', q > 0);
@@ -233,7 +239,7 @@
     s.classList.toggle('open', on); bk.hidden = !on; document.documentElement.classList.toggle('cmd-lock', on);
     s.setAttribute('aria-hidden', on ? 'false' : 'true');
     if (on) { var c = s.querySelector('.cmd-close'); try { c.focus({ preventScroll: true }); } catch (e) {} }
-    else { var b = $('#cmd-bar-btn'); if (b && !$('#cmd-bar').hidden) try { b.focus({ preventScroll: true }); } catch (e) {} }
+    else { var b = $('#cmd-bar-btn'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }
   }
   function initForm() {
     var f = $('#cmd-form'); if (!f) return;
@@ -252,7 +258,12 @@
         setTimeout(function () { fly.remove(); }, 700);
         return;
       }
-      if (e.target.closest('#cmd-bar-btn')) return openSheet(true);
+      if (e.target.closest('#cmd-bar-btn')) {
+        if (count()) return openSheet(true);
+        var menu = document.getElementById('carte') || document.getElementById('commander');
+        if (menu) menu.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       if (e.target.closest('.cmd-close')) return openSheet(false);
       var line = e.target.closest('.cmd-line'); if (!line) return;
       var k = +line.getAttribute('data-i'), b = e.target.closest('button[data-d]');

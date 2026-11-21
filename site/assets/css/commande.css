@@ -63,16 +63,20 @@
 .cmd-card:hover .cmd-ic .top,.cmd-card.bump .cmd-ic .top{animation:icHop .5s var(--pop,ease)}
 .cmd-card:hover .cmd-ic .fx,.cmd-card.bump .cmd-ic .fx{animation:icWig .6s ease}
 .cmd-card.bump .cmd-ic .ly{animation:icSquish .4s ease}
-/* barre panier flottante */
-.cmd-bar{position:fixed;left:0;right:0;bottom:0;z-index:900;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));pointer-events:none;animation:cmdUp .35s var(--pop,ease)}
-.cmd-bar[hidden]{display:none}
-.cmd-bar-btn{pointer-events:auto;display:flex;align-items:center;gap:.7rem;width:min(560px,100%);margin:0 auto;min-height:58px;padding:.5rem .6rem .5rem .6rem;border-radius:999px;border:3px solid #0d0a09;background:var(--gold,#ffc22e);color:#1a0e00;font:600 1rem var(--sans);box-shadow:0 6px 0 #0d0a09,0 12px 30px #0008;cursor:pointer}
+/* barre Commander + Appeler, toujours visible */
+.cmd-bar{position:fixed;left:50%;bottom:calc(.7rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:900;display:flex;align-items:stretch;gap:.55rem;width:min(calc(100% - 1.5rem),28rem);padding:0;pointer-events:none}
+.cmd-bar[hidden]{display:flex!important}
+.cmd-bar-btn,.cmd-bar-call{pointer-events:auto;position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:58px;padding:.55rem .85rem;border-radius:999px;border:3px solid #0d0a09;background:var(--gold,#ffc22e);color:#1a0e00;font:600 .95rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 0 #0d0a09,0 12px 30px #0008;cursor:pointer}
+.cmd-bar-btn svg,.cmd-bar-call svg{width:20px;height:20px;flex:none}
+.cmd-bar-call:hover,.cmd-bar-btn:hover,.cmd-bar-call:focus-visible{filter:brightness(1.05)}
 .cmd-bar.bump .cmd-bar-btn{animation:cmdTap .3s ease}
-.cmd-bar-n{min-width:40px;height:40px;border-radius:50%;background:#e0161e;color:#fff;display:grid;place-items:center;font-weight:700;border:2px solid #0d0a09}
-.cmd-bar-l{flex:1;text-align:left}
-.cmd-bar-t{font-family:var(--serif);font-size:1.2rem}
-.cmd-bar-go{background:#0d0a09;color:#ffc22e;border-radius:999px;padding:.55rem .9rem;font-size:.85rem;white-space:nowrap}
-@media (max-width:380px){.cmd-bar-go{display:none}}
+.cmd-bar-n{position:absolute;top:-.4rem;right:-.15rem;min-width:1.45rem;height:1.45rem;padding:0 .28rem;border-radius:999px;background:#e0161e;color:#fff;display:grid;place-items:center;font-weight:700;font-size:.75rem;letter-spacing:0;text-transform:none;border:2px solid #0d0a09}
+.cmd-bar-n[hidden]{display:none}
+/* l'ancien dock mobile (Appeler / Instagram / Itinéraire) céderait la place aux deux boutons */
+#dock{display:none!important}
+html{scroll-padding-bottom:6.5rem}
+body{padding-bottom:6.25rem}
+.foot{padding-bottom:6.25rem}
 /* tiroir récapitulatif */
 .cmd-backdrop{position:fixed;inset:0;z-index:999;background:#000a;animation:cmdFade .25s}
 .cmd-backdrop[hidden]{display:none}
