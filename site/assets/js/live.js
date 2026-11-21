@@ -167,7 +167,7 @@
       bar.removeAttribute('hidden');
       var badge = $('#cmd-bar-n'), btn = $('#cmd-bar-btn');
       if (badge) { badge.textContent = n; badge.hidden = !n; }
-      if (btn) btn.setAttribute('aria-label', n ? 'Commander, ' + n + ' article' + (n > 1 ? 's' : '') + ' dans le panier' : 'Commander, voir la carte');
+      if (btn) btn.setAttribute('aria-label', n ? 'Commander, ' + n + ' article' + (n > 1 ? 's' : '') + ' dans le panier' : 'Commander, ouvrir le panier');
     }
     document.querySelectorAll('#cmd-items .cmd-card').forEach(function (c) {
       var i = +c.getAttribute('data-i'), q = QTY[i] || 0, b = c.querySelector('.cmd-badge');
@@ -188,7 +188,7 @@
         '<button type="button" data-d="1" aria-label="Ajouter un ' + esc(x.name) + '">+</button></span>' +
         '<button type="button" class="cmd-del" data-del aria-label="Supprimer ' + esc(x.name) + ' de la commande">✕</button></li>';
     });
-    box.innerHTML = html || '<li class="cmd-empty">Votre panier est vide : touchez un burger pour l’ajouter.</li>';
+    box.innerHTML = html || '<li class="cmd-empty"><p>Votre panier est encore vide. Ajoutez des burgers depuis la carte pour lancer la commande.</p><a class="btn btn-solid cmd-empty-go" href="#carte">Voir la carte</a></li>';
   }
   function renderForm() {
     var box = $('#cmd-items'); if (!box) return;
@@ -258,9 +258,12 @@
         setTimeout(function () { fly.remove(); }, 700);
         return;
       }
-      if (e.target.closest('#cmd-bar-btn')) {
-        if (count()) return openSheet(true);
-        var menu = document.getElementById('carte') || document.getElementById('commander');
+      if (e.target.closest('#cmd-bar-btn')) return openSheet(true);
+      var goCarte = e.target.closest('.cmd-empty-go');
+      if (goCarte) {
+        e.preventDefault();
+        openSheet(false);
+        var menu = document.getElementById('carte');
         if (menu) menu.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
@@ -271,7 +274,6 @@
       else if (e.target.closest('[data-del]')) { QTY[k] = 0; buzz(15); }
       else return;
       updTotal();
-      if (!count()) openSheet(false);
     });
     $('#cmd-backdrop').addEventListener('click', function () { openSheet(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#cmd-sheet').classList.contains('open')) openSheet(false); });
